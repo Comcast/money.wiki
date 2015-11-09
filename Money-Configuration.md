@@ -1,0 +1,31 @@
+Money uses the [Typesafe Config Library](https://github.com/typesafehub/config) for configuring the system.  Money follows the recommendations set forth by the config library; namely it provides "sane" default values for everything that can be configured, and allows you to override the default configuration by providing a file named `application.conf` on the classpath of your application.
+
+## Core configuration
+- **application-name** - set this to the name you want reported for your application.  It is best not to use spaces in the application name.  This value is reported on each Span as an `app-name` Note.  If you see `app-name=unknown`, it indicates that you have not configured the application-name.
+- **override-environment-variable** - Defaults to `MONEY_ENV`.  Money provides a built in facility that allows you to have different configuration files for different environments.  This value is set to a string that is used to lookup the application configuration file.  For example, if you had a test environment and a prod environment, you would have an `application.test.conf` and `application.prod.conf` files both available on your classpath.  When the environment variable `MONEY_ENV=test`, then Money will load with the `application.test.conf` file.  When the environment variable is `MONEY_ENV=prod`, then Money will use the overrides in the `application.prod.conf` file.  More information can be found below.
+- **enabled** - true or false, depending on whether you want money turned on or not.  If this is set to `false`, then all requests through the Money system will be no-op.
+- **span-timeout** - this is an important configuration flag, that specifies how long a single Span is allowed to be open before it is shut down.  Spans that timeout are not emitted; but a log entry will be made indicating that the span timed out.  Also, a JMX property will be updated indicating a timed out span.  This value should be set to the _shortest_ acceptable time duration; otherwise, under heavy volume you can experience increased memory pressure due to lots of spans hanging out waiting to timeout.
+- **stopped-span-timeout** - this is how long a span will remain open to accept additional notes _after_ it has been Stopped.  We keep spans open for a short time to allow fire-and-forget type of requests to complete and log data.  We also keep spans open for Scala Futures, which can stop a span multiple times depending upon how they are used.  This should also be kept to the smallest possible value.  The default is 100 milliseconds, but it should be only 5 or 10 milliseconds.
+- **mdc.enabled** - true or false, indicates whether or not you want to use the SLF4J MDC value.  If enabled, then you can include the current Trace Context in every log line.  This is very helpful when correlating log entries with span data.
+- **akka.loglevel** - the log level for the Money Akka system.  This is by default set to INFO, and it must be at least WARN in order to get Span Data.  The default is usually acceptable.
+- **emitters** - emitters will allow you to configure the individual emitters that will be handling trace data.  They are included in their own section below.
+
+Example Configuration File:
+
+```yaml
+money {
+  application-name = "my-app"
+  enabled = true
+  span-timeout = 5 seconds
+  stopped-span-timeout = 5 ms
+
+  mdc {
+    enabled = true
+  }
+
+  akka {
+    loglevel = INFO
+    log-config-on-start = off
+  }
+}
+```
