@@ -11,7 +11,7 @@ For Java 1.6, add a dependency as follows for maven:
     <dependency>
         <groupId>com.comcast.money</groupId>
         <artifactId>money-core_2.10</artifactId>
-        <version>0.7.1</version>
+        <version>${money.version}</version>
     </dependency>
 ```
 
@@ -21,21 +21,11 @@ For Java 1.7 or Java 1.8, add a dependency as follows for maven:
     <dependency>
         <groupId>com.comcast.money</groupId>
         <artifactId>money-core_2.11</artifactId>
-        <version>0.7.1</version>
+        <version>${money.version}</version>
     </dependency>
 ```
 
-Make sure that maven is able to resolve dependencies from the [cim nexus repo](http://repo.dev.cim.comcast.net/nexus/content/repositories/releases/com/comcast/money/). For example, you could add to your pom something like the following:
-
-    <repositories>
-        ...
-        <repository>
-            <id>cimrepo-internal</id>
-            <name>Shared repository where we store/retrieve comcast product releases</name>
-            <url>http://repo.dev.cim.comcast.net/nexus/content/groups/public</url>
-        </repository>
-        ...
-    </repositories>
+#### TODO: add repo info
 
 In order to resolve this host name, you will likely need to be on the corporate network.
 
