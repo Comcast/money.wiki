@@ -1,5 +1,6 @@
 - [Overview](https://github.com/Comcast/money/wiki/Home)
 - [Configuration](https://github.com/Comcast/money/wiki/Money Configuration)
+- [Performance Considerations](https://github.com/Comcast/money/wiki/Performance-Considerations)
 - Java Users Guide
     - [Money In Java](https://github.com/Comcast/money/wiki/Money In Java)
     - [Money Spring By Example](https://github.com/Comcast/money/wiki/Money In Action)
