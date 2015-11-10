@@ -29,3 +29,80 @@ money {
   }
 }
 ```
+
+## Emitters
+Emitters are the method by which Money will send (or emit) data.  Money comes with a few out-of-the-box Emitters that you can use.  
+
+> The Emitter Configuration is an Array of emitters, so you can have 0 or 100 different emitters
+
+### Log Emitter
+The log emitter is our standard setup that we use by default.  This allows us to get data into Heka, LogStash, or Splunk very easily.  There is no configuration needed other than enabling it in the configuration file.
+
+All logging in Money is performed via SLF4J.  You need to configure your application as appropriate to log data, we typically use a non-blocking logger like Logback.
+
+*Configuration Example*
+
+```
+money {
+  emitter {
+    emitters = [
+      {
+        name = "log-emitter"
+        class-name = "com.comcast.money.emitters.LogEmitter"
+        subscriptions = [Trace]
+        configuration = {
+          emitter = "com.comcast.money.emitters.LogEmitter"
+        }
+      }
+    ]
+  }
+}
+```
+
+### Span Metrics Emitter
+The Span Metrics Emitter calculates aggregate data for each unique `span-name` in the application.  Even in large applications, the total number of unique span names (operations) is below 1000.  The Span Metrics Emitter exposes the metrics it collects via *JMX*.  All metrics are captured using [Dropwizard Metrics](https://dropwizard.github.io/metrics/3.1.0/).
+
+The Span Metrics Emitter calculates the following aggregates
+- latency histogram - calculates the distribution of latency (duration) of each span name - [See Histogram](https://dropwizard.github.io/metrics/3.1.0/getting-started/#histograms)
+- error rate - calculates the rate of errors for a particular span - [See Meters](https://dropwizard.github.io/metrics/3.1.0/getting-started/#meters)
+
+*Configuration Example*
+
+```
+money {
+  emitter {
+    emitters = [
+      {
+        name = "span-metrics-emitter"
+        class-name = "com.comcast.money.metrics.SpanMetricsCollector"
+        subscriptions = [Trace]
+        configuration = {
+        }
+      }
+    ]
+  }
+}
+```
+
+### Graphite Emitter
+The Graphite Emitter supports sending metrics to a Graphite server.
+
+* Configuration Example *
+
+```
+         {
+             name = "graphite-emitter"
+             class-name = "com.comcast.money.emitters.GraphiteEmitter"
+             subscriptions = [Trace, Metric]
+             configuration = {
+                 app-name = "inventory-management"
+                 port = 2003
+                 hostname = "graphite"
+                 enabled = true
+                 emitterPoolSize = 1
+                 metric {
+                   emitter = "com.comcast.money.emitters.GraphiteMetricEmitter"
+                 }
+             }
+         }
+```
