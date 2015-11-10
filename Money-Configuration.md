@@ -87,7 +87,7 @@ money {
 ### Graphite Emitter
 The Graphite Emitter supports sending metrics to a Graphite server.
 
-* Configuration Example *
+*Configuration Example*
 
 ```
          {
