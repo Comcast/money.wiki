@@ -106,3 +106,10 @@ The Graphite Emitter supports sending metrics to a Graphite server.
              }
          }
 ```
+
+- app-name - the namespace that metrics will be reported on
+- port - the port of the graphite server
+- hostname - the host or ip address of graphite
+- enabled - should be set to true
+- emitterPoolSize - how many graphite emitters are used to send data.  This defaults to 1, but you can increase it if you see memory issues
+- metric - leave this as you see it
