@@ -2,7 +2,7 @@
 - [Configuration](https://github.com/Comcast/money/wiki/Money Configuration)
     - [Core](https://github.com/Comcast/money/wiki/Money-Configuration#core-configuration)
     - [Emitters](https://github.com/Comcast/money/wiki/Money-Configuration#emitters)
-- [Logging Money](https://github.com/Comcast/money/wiki/Logging)
+- [Logging Setup](https://github.com/Comcast/money/wiki/Logging-Configuration)
 - [Performance Considerations](https://github.com/Comcast/money/wiki/Performance-Considerations)
 - Java Users Guide
     - [Money In Java](https://github.com/Comcast/money/wiki/Money In Java)
