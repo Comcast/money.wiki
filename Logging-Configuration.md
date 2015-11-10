@@ -2,8 +2,8 @@ Money allows you to emit span data to logs for forwarding into some log aggregat
 
 The MDC values money provides are:
 
-- moneyTrace - the span id (trace-id, parent-id, span-id) that is currently in scope when the log entry is written.
-- spanName - the name of the span that is in scope when the log entry is written.
+- `moneyTrace` - the span id (trace-id, parent-id, span-id) that is currently in scope when the log entry is written.
+- `spanName` - the name of the span that is in scope when the log entry is written.
 
 This can be extremely valuable when scanning your logs across systems.  For example, if you want to see all logs for a given trace, you can simply search by `trace-id` and see all log entries in all systems that participated in that trace.  Yes...that is awesome.
 
