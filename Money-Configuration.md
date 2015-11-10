@@ -152,6 +152,9 @@ money {
   akka {
     loglevel = INFO
     log-config-on-start = off
+    loggers = ["akka.event.slf4j.Slf4jLogger"]
+    logging-filter = "akka.event.slf4j.Slf4jLoggingFilter"
+    jvm-exit-on-fatal-error = off
   }
 
   # emitters that are used to emit span data, by default LogEmitter and Span Metrics
