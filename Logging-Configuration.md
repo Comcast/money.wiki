@@ -51,7 +51,7 @@ The following is an example logback config file:
         =======-->
     <root>
         <level value="info"/>
-        <appender-ref ref="console"/>
+        <appender-ref ref="async_money_appender"/>
     </root>
 
 </configuration>
