@@ -113,3 +113,66 @@ The Graphite Emitter supports sending metrics to a Graphite server.
 - enabled - should be set to true
 - emitterPoolSize - how many graphite emitters are used to send data.  This defaults to 1, but you can increase it if you see memory issues
 - metric - leave this as you see it
+
+## Default Configuration
+```
+money {
+  # the name of the application, reported out as app-name in every span
+  application-name = "unknown"
+
+  # allows an app to dynamically choose the money config based on environment
+  override-environment-variable = "MONEY_ENV"
+
+  # an override for the name of the host
+  override-hostname-variable = "MONEY_HOSTNAME"
+
+  # whether money is enabled
+  enabled = true
+
+  # the maximum amount of time for a span to remain open before it is forced to close
+  span-timeout = 60 seconds
+
+  # the amount of time after a span stops before it is cleaned up and emitted
+  stopped-span-timeout = 100 ms
+  
+  # should we log exceptions that are caught by money handlers?
+  log-exceptions = false
+
+  # enables exposing money data as MDC values for logging purposes
+  mdc {
+    enabled = true
+  }
+
+  # enables tracing, this is typically always on
+  tracer {
+    enabled = true
+  }
+
+  # all akka configuration that is used by money, you can override anything here
+  akka {
+    loglevel = INFO
+    log-config-on-start = off
+  }
+
+  # emitters that are used to emit span data, by default LogEmitter and Span Metrics
+  emitter {
+    emitters = [
+      {
+        name = "log-emitter"
+        class-name = "com.comcast.money.emitters.LogEmitter"
+        subscriptions = [Trace]
+        configuration = {
+          emitter = "com.comcast.money.emitters.LogEmitter"
+        }
+      },
+      {
+        name = "span-metrics-emitter"
+        class-name = "com.comcast.money.metrics.SpanMetricsCollector"
+        subscriptions = [Trace]
+        configuration = {
+
+        }
+      }
+    ]
+  }
+}```
