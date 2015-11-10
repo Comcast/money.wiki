@@ -13,7 +13,7 @@ and [Twitter Zipkin](http://twitter.github.io/zipkin/).
 > Dapper and Zipkin call Notes "Annotations".  This was confusing to a primarily Java team that work with Java Annotations on a regular basis.
 
 ## What a Distributed Trace Looks Like?
-![](https://github.comcast.com/tvx/money/raw/master/images/distributed-trace.png)
+![](https://github.com/Comcast/money/raw/master/images/distributed-trace.png)
 
 ## How do we make distributed tracing work?
 Distributed tracing works by propagating and extending the current *Trace Context* to all systems in the request.  The Trace Context is comprised of:
