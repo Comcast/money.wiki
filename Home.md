@@ -52,6 +52,7 @@ Money will capture the following for you, without having to record anything your
 - **span-success** - the result of the span
 - **app-name** - the name of the application that is using money
 - **start-time** - the UTC start time in _microseconds_
+- **host** - the hostname / ipaddress of the source system
 
 In addition, the Money Http module will provide the following metrics:
 
