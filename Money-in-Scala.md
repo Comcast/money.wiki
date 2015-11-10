@@ -4,7 +4,7 @@ Money is built primarily with Scala (and Akka), so the Money Scala API provides 
 Add the Money Dependencies you need to your build.  Money is cross-compiled for Scala 2.10 and Scala 2.11.
 
 ```scala
-libraryDependencies += "com.comcast.money" %% "money-core" % "0.7.1"
+libraryDependencies += "com.comcast.money" %% "money-core" % "${money.version}"
 ```
 
 ## Starting and Stopping Spans
