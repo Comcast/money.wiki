@@ -20,14 +20,14 @@ Add a dependency as follows for maven:
     <dependency>
         <groupId>com.comcast.money</groupId>
         <artifactId>money-http-client_2.10</artifactId>
-        <version>0.7.1</version>
+        <version>${money.version}</version>
     </dependency>
 ```
 
 And here is a dependency for SBT:
 
 ```scala
-    libraryDependencies += "com.comcast.money" %% "money-http-client" % "0.7.1"
+    libraryDependencies += "com.comcast.money" %% "money-http-client" % "${money.version}"
 ```
 
 ## Weaving
