@@ -18,14 +18,14 @@ Add a dependency as follows for maven:
     <dependency>
         <groupId>com.comcast.money</groupId>
         <artifactId>money-aspectj_2.10</artifactId>
-        <version>0.7.1</version>
+        <version>${money.version}</version>
     </dependency>
 ```
 
 And here is a dependency for SBT:
 
 ```scala
-    libraryDependencies += "com.comcast.money" %% "money-aspectj" % "0.7.1"
+    libraryDependencies += "com.comcast.money" %% "money-aspectj" % "${money.version}"
 ```
 
 ## Load-time Weaving
