@@ -114,6 +114,26 @@ The Graphite Emitter supports sending metrics to a Graphite server.
 - emitterPoolSize - how many graphite emitters are used to send data.  This defaults to 1, but you can increase it if you see memory issues
 - metric - leave this as you see it
 
+### Kafka Emitter
+The Kafka Emitter allows you to send span data to a Kafka cluster.  The data is encoded using the Money avro format.
+
+*Configuration Example*
+```
+      {
+        name = "kafka-emitter"
+        class-name = "com.comcast.money.kafka.KafkaEmitter"
+        subscriptions = [Trace]
+        configuration = {
+          topic = "money"
+          compression.codec = "1" // gzip compression enabled by default
+          producer.type = "async" // async does not block, but will allow message loss in a network partition
+          batch.num.messages = "1" // batching messages together increases throughput
+          message.send.max.retries = "3" // retrying on a network partition could introduce duplicates
+          request.required.acks = "0" // this indicates that we never wait for an ack.  1 gets an ack once the leader replica receives the data.  -1 waits until all replicas get data
+          metadata.broker.list = "localhost:9092"
+        }
+      }```
+
 ## Default Configuration
 ```
 money {
