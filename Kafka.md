@@ -14,9 +14,10 @@ Money supports sending money span data directly to a Kafka cluster.  To send dat
           request.required.acks = "0" // this indicates that we never wait for an ack.  1 gets an ack once the leader replica receives the data.  -1 waits until all replicas get data
           metadata.broker.list = "localhost:9092"
         }
-      }```
+      }
+```
 
 The metadata.broker.list is a comma separate list of host:port values that point to your brokers.
 
 Money data is encoded in Avro format by default, using the following avro schema: 
-[money avro](https://github.com/Comcast/money/blob/master/money-wire/src/main/avro/money.avsc)
+[money.avsc](https://github.com/Comcast/money/blob/master/money-wire/src/main/avro/money.avsc)
