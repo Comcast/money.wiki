@@ -17,3 +17,5 @@ Money supports sending money span data directly to a Kafka cluster.  To send dat
       }```
 
 The metadata.broker.list is a comma separate list of host:port values that point to your brokers.
+
+Money data is encoded in Avro format by default, using the following avro schema: [money.avsc](https://github.com/Comcast/money/blob/master/money-wire/src/main/avro/money.avsc)
