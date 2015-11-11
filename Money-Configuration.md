@@ -132,7 +132,8 @@ The Kafka Emitter allows you to send span data to a Kafka cluster.  The data is 
           request.required.acks = "0" // this indicates that we never wait for an ack.  1 gets an ack once the leader replica receives the data.  -1 waits until all replicas get data
           metadata.broker.list = "localhost:9092"
         }
-      }```
+      }
+```
 
 ## Default Configuration
 ```
